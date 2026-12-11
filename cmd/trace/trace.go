@@ -34,6 +34,11 @@ func trace() error {
 	if err != nil {
 		return errors.WithStack(err)
 	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return errors.Errorf("trace request failed: %s", response.Status)
+	}
+
 	bodyBytes, err := io.ReadAll(response.Body)
 	if err != nil {
 		return errors.WithStack(err)
