@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: Create release
         id: release
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.4
         with:
           release-type: go
           target-branch: master
